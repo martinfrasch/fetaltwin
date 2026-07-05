@@ -69,6 +69,37 @@ labor-sim figs --out output/
 See `configs/` for illustrative scenarios and `scripts/` for the figure-reproduction
 analyses.
 
+## Browser demo UI
+
+An interactive Streamlit app runs the engine in the browser — build a scenario
+(one-click stencils or per-hour occlusion intensity), watch the simulation, replay
+it as a scrolling fetal-monitor (CTG) strip, and browse the model equations.
+
+```bash
+pip install -e ".[ui]"          # engine + streamlit + plotly
+streamlit run streamlit_app.py  # → http://localhost:8501
+```
+
+The UI is a demonstration/research front-end for the open engine; it is **not** a
+medical device (see `NOTICE.md`).
+
+**Build a scenario** — one-click illustrative stencils or per-hour occlusion intensity,
+with a live cord-occlusion preview:
+
+![Scenario wizard](docs/ui_screenshots/wizard.png)
+
+**Watch the physiology** — FHR, perfusion pressure, PCO₂, base deficit, lactate and the
+occlusion trace update live, alongside a beat-to-beat RR tachogram and RMSSD (the
+phenomenological AR(2) intrinsic-HRV surrogate — a per-beat period jitter, not a
+mechanistic pacemaker):
+
+![Results dashboard](docs/ui_screenshots/dashboard.png)
+
+**Browse the model** — the coupled ODE architecture (maternal circulation, fetal
+circulation + metabolism, neural regulation) rendered from the equation set:
+
+![Model architecture](docs/ui_screenshots/architecture.png)
+
 ## Reproducing the paper figures
 
 The `scripts/` in this release reproduce the self-contained figures of the accompanying

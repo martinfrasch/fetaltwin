@@ -30,6 +30,12 @@ viz = [
     "plotly>=5.0",
     "markdown>=3.4",
 ]
+# Browser demo UI (streamlit_app.py). `pip install -e ".[ui]"` then
+# `streamlit run streamlit_app.py`.
+ui = [
+    "streamlit>=1.30",
+    "plotly>=5.0",
+]
 
 [project.scripts]
 labor-sim = "labor_sim.cli:main"
