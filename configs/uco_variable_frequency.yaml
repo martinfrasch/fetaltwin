@@ -1,0 +1,19 @@
+# Variable-frequency complete UCO — Fig 5 (left), Fig 7 (left).
+# Hour 1: 1:5  (60s occ : 300s rec)
+# Hour 2: 1:3  (60s occ : 180s rec)
+# Hours 3-4: 1:2 (60s occ : 120s rec)
+# Expected: FHR overshoot and acidemia develop as the frequency increases.
+name: uco_variable_frequency
+duration_min: 240
+occluder:
+  segments:
+    - start_min: 0
+      end_min: 60
+      pattern: { occlusion_s: 60, recovery_s: 300, pass_through_pct: 0 }
+    - start_min: 60
+      end_min: 120
+      pattern: { occlusion_s: 60, recovery_s: 180, pass_through_pct: 0 }
+    - start_min: 120
+      end_min: 240
+      pattern: { occlusion_s: 60, recovery_s: 120, pass_through_pct: 0 }
+parameters: {}

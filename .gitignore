@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.ipynb_checkpoints/
+*.swp
+.DS_Store
+
+# Generated simulation artefacts
+output/
+output_*/
+tests/data/*.csv
+*.parquet
+overnight*.log
+docs/streamlit_math_tab_screenshot.png
+
+# Source PDFs (copyright belongs to publishers — keep local only)
+*.pdf
+output_*.log
+
+# Regenerable figure outputs (produced by scripts/fig_*.py, spectral_honesty.py)
+figures/

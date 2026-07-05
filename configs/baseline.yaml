@@ -1,0 +1,6 @@
+# Baseline — no umbilical occlusions (control case for Table 4 validation).
+name: baseline
+duration_min: 240
+occluder:
+  segments: []
+parameters: {}

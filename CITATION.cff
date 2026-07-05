@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the underlying Wang et al. 2015 model."
+title: "Fetal Twin: an open in-silico testbed for fetal physiological development (fetaltwin engine)"
+authors:
+  - family-names: Frasch
+    given-names: Martin G.
+    orcid: "https://orcid.org/0000-0003-3159-6321"
+    affiliation: "JoyBeat Medical, Inc."
+type: software
+license: LicenseRef-PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/martinfrasch/fetaltwin"
+url: "https://fetaltwin.org"
+version: "0.4.0"
+doi: "10.5281/zenodo.21158927"
+year: 2026
+references:
+  - type: article
+    title: "Mathematical Model of Cardiovascular and Metabolic Responses to Umbilical Cord Occlusions in Fetal Sheep"
+    authors:
+      - family-names: Wang
+        given-names: Q.
+      - family-names: Gold
+        given-names: N.
+      - family-names: Frasch
+        given-names: Martin G.
+      - family-names: Huang
+        given-names: H.
+      - family-names: Thiriet
+        given-names: M.
+      - family-names: Wang
+        given-names: X.
+    journal: "Bulletin of Mathematical Biology"
+    volume: 77
+    start: 2264
+    end: 2293
+    year: 2015
+    doi: "10.1007/s11538-015-0122-4"

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetal Twin — an open in-silico testbed for fetal physiological development</title>
+    <meta name="description" content="Fetal Twin: a mechanistic, source-available in-silico testbed for fetal physiological development — ground-truth-labeled simulation of antepartum and intrapartum dynamics for fetal-monitoring biomarker discovery. Research use only; not a medical device." />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #ffffff; color: #0f172a; }
+      .ft-widget { padding: 44px 20px; max-width: 760px; margin: 0 auto; }
+
+      /* Pills */
+      .pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+      .pill-teal { background: #e0f5f2; color: #0d7a6e; }
+      .pill-blue { background: #e8f0fe; color: #2563eb; }
+      .pill-amber { background: #fef3c7; color: #b45309; }
+      .pill-purple { background: #ede9fe; color: #6d28d9; }
+
+      /* Tabs */
+      .tab-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+      .tab-btn { font-size: 13px; padding: 6px 16px; border-radius: 20px; border: 0.5px solid #e2e8f0; background: transparent; cursor: pointer; color: #64748b; transition: all 0.15s; }
+      .tab-btn.active { background: #0d7a6e; color: #fff; border-color: #0d7a6e; }
+      .tab-btn:hover:not(.active) { background: #f1f5f9; }
+
+      /* Cards grid */
+      .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+      @media (max-width: 480px) { .card-grid { grid-template-columns: 1fr; } }
+      .card { background: #fff; border: 0.5px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+      .card-icon { font-size: 20px; margin-bottom: 8px; }
+      .card-title { font-size: 13px; font-weight: 500; color: #0f172a; margin-bottom: 4px; }
+      .card-body { font-size: 12px; color: #64748b; line-height: 1.6; }
+
+      /* Info banner */
+      .info-banner { background: #f0faf8; border: 0.5px solid #a7d9d3; border-radius: 10px; padding: 12px 16px; font-size: 12px; color: #0d7a6e; line-height: 1.6; }
+
+      /* Result rows */
+      .result-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid #e2e8f0; }
+      .result-row:last-child { border-bottom: none; }
+      .icon-circle { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+      .result-title { font-size: 13px; font-weight: 500; color: #0f172a; margin-bottom: 3px; }
+      .result-body { font-size: 12px; color: #64748b; line-height: 1.5; }
+
+      /* Layer rows */
+      .layer-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; border: 0.5px solid #e2e8f0; margin-bottom: 6px; background: #fff; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+      .layer-name { font-size: 13px; font-weight: 500; color: #0f172a; }
+      .layer-sub { font-size: 11px; color: #64748b; }
+      .layer-info { background: #f8fafc; border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
+      .layer-info p { font-size: 11px; color: #94a3b8; line-height: 1.6; }
+
+      /* Metrics */
+      .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+      @media (max-width: 480px) { .metric-grid { grid-template-columns: 1fr; } }
+      .metric-card { background: #f8fafc; border-radius: 10px; padding: 14px 16px; }
+      .metric-label { font-size: 11px; color: #64748b; margin-bottom: 4px; }
+      .metric-value { font-size: 26px; font-weight: 500; }
+
+      /* Signal stack */
+      .signal-stack { background: #fff; border: 0.5px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+      .signal-stack-title { font-size: 12px; font-weight: 500; color: #0f172a; margin-bottom: 10px; }
+      .signal-row { margin-bottom: 8px; }
+      .signal-row:last-child { margin-bottom: 0; }
+      .signal-label-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+      .signal-name { font-size: 11px; color: #64748b; }
+      .signal-status { font-size: 11px; }
+      .signal-bar { height: 3px; border-radius: 2px; }
+
+      /* CTA row */
+      .cta-row { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .btn-primary { font-size: 13px; font-weight: 500; color: #0d7a6e; text-decoration: none; padding: 9px 20px; border: 1.5px solid #0d7a6e; border-radius: 20px; transition: background 0.15s, color 0.15s; }
+      .btn-primary:hover { background: #0d7a6e; color: #fff; }
+      .btn-secondary { font-size: 13px; font-weight: 500; padding: 9px 20px; border-radius: 20px; border: 0.5px solid #e2e8f0; background: transparent; cursor: pointer; color: #64748b; text-decoration: none; transition: background 0.15s; }
+      .btn-secondary:hover { background: #f1f5f9; }
+
+      /* Legal / footer */
+      .legal { margin-top: 30px; padding-top: 18px; border-top: 0.5px solid #e2e8f0; text-align: center; }
+      .legal p { font-size: 11px; color: #94a3b8; line-height: 1.6; max-width: 580px; margin: 0 auto 8px; }
+      .legal-strong { font-size: 12px !important; font-weight: 600; color: #b45309 !important; }
+      .legal a { color: #64748b; }
+      .copyright { margin-top: 12px; color: #cbd5e1 !important; }
+
+      /* Tab panels */
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+    </style>
+  </head>
+  <body>
+    <section class="ft-widget">
+      <!-- Header -->
+      <div style="text-align: center; margin-bottom: 28px">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px">
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" stroke="#0d7a6e" stroke-width="1.5" />
+            <path d="M6 16 Q8 10 11 16 Q13 20 16 12 Q18 6 21 16 Q23 20 26 16" stroke="#0d7a6e" stroke-width="1.8" fill="none" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="2.5" fill="#0d7a6e" opacity="0.25" />
+            <circle cx="16" cy="16" r="1.2" fill="#0d7a6e" />
+          </svg>
+          <span style="font-size: 24px; font-weight: 500; letter-spacing: -0.02em">Fetal Twin</span>
+        </div>
+        <p style="font-size: 14px; color: #64748b; max-width: 500px; margin: 0 auto 16px; line-height: 1.7">
+          A ground-truth-labeled, mechanistic in-silico testbed for fetal physiological
+          development — enabling biomarker discovery where clinical data cannot go.
+        </p>
+        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap">
+          <span class="pill pill-teal">Open Testbed</span>
+          <span class="pill pill-blue">Antepartum + Intrapartum</span>
+          <span class="pill pill-amber">Ground-Truth Labeled</span>
+          <span class="pill pill-purple">Noncommercial License</span>
+        </div>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showTab('instrument')">The Instrument</button>
+        <button class="tab-btn" onclick="showTab('findings')">Key Findings</button>
+        <button class="tab-btn" onclick="showTab('layers')">Model Layers</button>
+        <button class="tab-btn" onclick="showTab('metrics')">At a Glance</button>
+      </div>
+
+      <!-- Tab: The Instrument -->
+      <div id="tab-instrument" class="tab-panel active">
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">🔬</div>
+            <p class="card-title">Mechanistic, not generative</p>
+            <p class="card-body">Physiology is simulated from first principles — cardiovascular, metabolic, autonomic — not learned from data.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🏷️</div>
+            <p class="card-title">Latent ground truth</p>
+            <p class="card-body">pH, lactate, perfusion pressure, and injury states are co-registered with every synthetic monitoring signal.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧪</div>
+            <p class="card-title">In-silico controls</p>
+            <p class="card-body">Disable noise, ablate reflexes, quantize signals — interventions impossible in live subjects.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📐</div>
+            <p class="card-title">Instrument, not a digital twin</p>
+            <p class="card-body">Calibration-grade, population-level. Not a validated patient-specific clinical predictor.</p>
+          </div>
+        </div>
+        <div class="info-banner">
+          <strong>The structural gap:</strong> Ground-truth mechanistic labels cannot be
+          ethically collected at scale during human pregnancy or labor. Fetal Twin bypasses
+          this by providing a controlled environment where every latent variable is known.
+        </div>
+      </div>
+
+      <!-- Tab: Key Findings -->
+      <div id="tab-findings" class="tab-panel">
+        <div class="result-row">
+          <div class="icon-circle" style="background: #fef3c7">⚠️</div>
+          <div>
+            <p class="result-title">Detector artifacts can fabricate HRV</p>
+            <p class="result-body">Naive beat detectors inject spurious beats scaling as <em>t·Ṫ/T²</em> under a time-varying period. Up to 94.5% of detected beats can be spurious — making apparent HRV amplitude a property of the detector, not the fetus.</p>
+          </div>
+        </div>
+        <div class="result-row">
+          <div class="icon-circle" style="background: #e8f0fe">🔁</div>
+          <div>
+            <p class="result-title">HRV requires an explicit stochastic driver</p>
+            <p class="result-body">Beat-to-beat variability does not arise as a self-sustained oscillation of the deterministic autonomic loop — it requires an injected noise source.</p>
+          </div>
+        </div>
+        <div class="result-row">
+          <div class="icon-circle" style="background: #e0f5f2">📡</div>
+          <div>
+            <p class="result-title">Fidelity-matched biomarker selection</p>
+            <p class="result-body">Deceleration area survives 4 Hz CTG sampling. RMSSD is corrupted by quantization jitter at 4 Hz and requires fetal-ECG-grade acquisition.</p>
+          </div>
+        </div>
+        <div class="result-row">
+          <div class="icon-circle" style="background: #ede9fe">⏱️</div>
+          <div>
+            <p class="result-title">Early warning via autonomic exhaustion</p>
+            <p class="result-body">HRV-based predictors track autonomic exhaustion ahead of metabolic decompensation — providing a regime-dependent lead time before pH threshold crossing.</p>
+          </div>
+        </div>
+        <div class="result-row">
+          <div class="icon-circle" style="background: #fce7f3">🫀</div>
+          <div>
+            <p class="result-title">Rise-then-collapse motivates a pacemaker hypothesis</p>
+            <p class="result-body">Autonomic modulation alone cannot reproduce the published RMSSD rise-then-collapse trajectory — motivating, but not proving, an intrinsic sinoatrial pacemaker contribution.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Model Layers -->
+      <div id="tab-layers" class="tab-panel">
+        <p style="font-size: 12px; color: #64748b; margin-bottom: 14px; line-height: 1.6">
+          Fetal Twin integrates five physiological layers, each contributing to the synthetic monitoring signal.
+        </p>
+        <div class="layer-row">
+          <div class="dot" style="background: #0d7a6e"></div>
+          <div style="flex: 1"><p class="layer-name">Cardiovascular</p><p class="layer-sub">Heart rate, blood pressure, umbilical cord occlusion response</p></div>
+          <span class="pill pill-teal">Mechanistic</span>
+        </div>
+        <div class="layer-row">
+          <div class="dot" style="background: #2563eb"></div>
+          <div style="flex: 1"><p class="layer-name">Metabolic / Acid-Base</p><p class="layer-sub">pH, lactate, aerobic/anaerobic metabolism, buffer dynamics</p></div>
+          <span class="pill pill-blue">Mechanistic</span>
+        </div>
+        <div class="layer-row">
+          <div class="dot" style="background: #6d28d9"></div>
+          <div style="flex: 1"><p class="layer-name">Autonomic</p><p class="layer-sub">Fast/slow vagal split, sympathetic drive, chemoreflex, exhaustion</p></div>
+          <span class="pill pill-purple">Mechanistic</span>
+        </div>
+        <div class="layer-row">
+          <div class="dot" style="background: #b45309"></div>
+          <div style="flex: 1"><p class="layer-name">HRV / Pacemaker</p><p class="layer-sub">AR(2) intrinsic surrogate — coupled-clock sinoatrial model in development</p></div>
+          <span class="pill pill-amber">Surrogate</span>
+        </div>
+        <div class="layer-row">
+          <div class="dot" style="background: #0ea5e9"></div>
+          <div style="flex: 1"><p class="layer-name">Gestational Development</p><p class="layer-sub">Antepartum scaling, growth, organ maturation across gestation</p></div>
+          <span class="pill pill-teal">Mechanistic</span>
+        </div>
+        <div class="layer-info">
+          <p>33-state ODE system &nbsp;·&nbsp; Explicit integer seeds &nbsp;·&nbsp; Reproducible to numerical tolerance &nbsp;·&nbsp; Phase-accumulator beat detector</p>
+        </div>
+      </div>
+
+      <!-- Tab: At a Glance -->
+      <div id="tab-metrics" class="tab-panel">
+        <div class="metric-grid">
+          <div class="metric-card"><p class="metric-label">ODE state variables</p><p class="metric-value" style="color: #0f172a">33</p></div>
+          <div class="metric-card"><p class="metric-label">Spurious beats (naive detector)</p><p class="metric-value" style="color: #b45309">94.5%</p></div>
+          <div class="metric-card"><p class="metric-label">CTG sampling (RMSSD fails)</p><p class="metric-value" style="color: #0f172a">4 Hz</p></div>
+          <div class="metric-card"><p class="metric-label">DTH lead time (moderate severity)</p><p class="metric-value" style="color: #0d7a6e">~57 min</p></div>
+        </div>
+        <div class="signal-stack">
+          <p class="signal-stack-title">Synthetic signal stack</p>
+          <div class="signal-row">
+            <div class="signal-label-row"><span class="signal-name">FHR trace</span><span class="signal-status" style="color: #0d7a6e">✓ robust at 4 Hz</span></div>
+            <div class="signal-bar" style="background: #0d7a6e; width: 100%"></div>
+          </div>
+          <div class="signal-row">
+            <div class="signal-label-row"><span class="signal-name">Deceleration area</span><span class="signal-status" style="color: #0d7a6e">✓ robust at 4 Hz</span></div>
+            <div class="signal-bar" style="background: #0d7a6e; width: 85%"></div>
+          </div>
+          <div class="signal-row">
+            <div class="signal-label-row"><span class="signal-name">RMSSD</span><span class="signal-status" style="color: #b45309">⚠ requires fECG-grade</span></div>
+            <div class="signal-bar" style="background: #b45309; width: 40%"></div>
+          </div>
+          <div class="signal-row">
+            <div class="signal-label-row"><span class="signal-name">pH / lactate (latent)</span><span class="signal-status" style="color: #2563eb">∞ always available</span></div>
+            <div class="signal-bar" style="background: #2563eb; width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-row">
+        <a href="https://github.com/martinfrasch/fetaltwin" class="btn-primary">Source code · GitHub ↗</a>
+        <a href="https://doi.org/10.5281/zenodo.21158927" class="btn-secondary">Archived · Zenodo DOI ↗</a>
+      </div>
+
+      <!-- Legal / disclaimer / patent -->
+      <div class="legal">
+        <p class="legal-strong">⚕️ Research use only — not a medical device.</p>
+        <p>Outputs are synthetic and calibration-grade; they are not validated against patient
+          outcomes and must not be used for clinical diagnosis, treatment, triage, or any
+          decision affecting the care of an actual patient.</p>
+        <p>Source-available under the PolyForm Noncommercial License 1.0.0. Methods implemented
+          in the software are the subject of a pending U.S. patent application assigned to
+          JoyBeat Medical, Inc.; the license grants noncommercial rights only. Commercial use,
+          or any commercial practice of the pending patents, requires a separate license —
+          <a href="mailto:licensing@joybeatmed.com">licensing@joybeatmed.com</a>.</p>
+        <p>A commercial license also unlocks the full research program beyond this open engine:
+          mechanistic (emergent coupled-clock) intrinsic-HRV, and calibrated hypoxia- and
+          inflammation-response axes for mechanism-dissociable biomarker discovery — with the
+          production-calibrated corpora and validated predictors held as trade secrets.</p>
+        <p>Implements and extends the fetal umbilical-cord-occlusion model of Wang et al.
+          (2015), <em>Bulletin of Mathematical Biology</em> 77(12):2264–2293 —
+          <a href="https://pubmed.ncbi.nlm.nih.gov/26582358/">PubMed&nbsp;26582358</a> ·
+          <a href="https://doi.org/10.1007/s11538-015-0122-4">DOI&nbsp;10.1007/s11538-015-0122-4</a>.
+          Please cite it alongside Fetal Twin.</p>
+        <p class="copyright">© 2026 JoyBeat Medical, Inc. · <a href="https://github.com/martinfrasch/fetaltwin">github.com/martinfrasch/fetaltwin</a></p>
+      </div>
+    </section>
+
+    <script>
+      function showTab(name) {
+        var tabs = ["instrument", "findings", "layers", "metrics"];
+        tabs.forEach(function (t) {
+          var panel = document.getElementById("tab-" + t);
+          if (panel) panel.className = "tab-panel" + (t === name ? " active" : "");
+        });
+        document.querySelectorAll(".tab-btn").forEach(function (btn, i) {
+          btn.classList.toggle("active", tabs[i] === name);
+        });
+      }
+    </script>
+  </body>
+</html>

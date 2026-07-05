@@ -1,0 +1,20 @@
+# Variable-degree UCO at constant frequency — Fig 5 (right), Fig 7 (right).
+# Constant 60s occ : 150s rec (1:2.5 ratio).
+# Hour 1: mild     (pass-through 50%)
+# Hour 2: moderate (pass-through 25%)
+# Hours 3-4: severe / complete (pass-through 0%)
+# Expected: mild has little effect, moderate decreases FHR ~10 mmHg, severe ~70 mmHg.
+name: uco_variable_degree
+duration_min: 240
+occluder:
+  segments:
+    - start_min: 0
+      end_min: 60
+      pattern: { occlusion_s: 60, recovery_s: 150, pass_through_pct: 50 }
+    - start_min: 60
+      end_min: 120
+      pattern: { occlusion_s: 60, recovery_s: 150, pass_through_pct: 25 }
+    - start_min: 120
+      end_min: 240
+      pattern: { occlusion_s: 60, recovery_s: 150, pass_through_pct: 0 }
+parameters: {}

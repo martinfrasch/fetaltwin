@@ -1,0 +1,19 @@
+# Preterm 1:2.5 complete UCO at ~28 weeks gestation.
+# P-Growth (van Willigen 2024) scales the term-fetus parameters to this GA via
+# the `gestation_fraction` field below. 28 wk ≈ 28/40 = 0.70 of term.
+# Off by default everywhere else: omit `gestation_fraction` to get the term fetus,
+# byte-identical to the other configs. Explicit `parameters:` overrides (if any)
+# are applied AFTER GA scaling, so a pinned field wins.
+#
+# NOTE (honest scope): GA scaling is hemodynamic-only and validated to
+# direction/trend on the fetal-sheep substrate, not to absolute human values
+# (see docs / PR). Use as a preterm testbed, not a calibrated 28-wk human model.
+name: preterm_28wk
+gestation_fraction: 0.70
+duration_min: 60
+occluder:
+  segments:
+    - start_min: 0
+      end_min: 60
+      pattern: { occlusion_s: 60, recovery_s: 150, pass_through_pct: 0 }
+parameters: {}

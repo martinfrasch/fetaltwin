@@ -1,0 +1,9 @@
+# 1h smoke version of 1:2.5 UCO for fast end-to-end pipeline check.
+name: uco_1to2p5_smoke
+duration_min: 60
+occluder:
+  segments:
+    - start_min: 5
+      end_min: 60
+      pattern: { occlusion_s: 60, recovery_s: 150, pass_through_pct: 0 }
+parameters: {}

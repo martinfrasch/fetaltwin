@@ -1,0 +1,13 @@
+# 1:5 complete UCO — Fig 4 (right), Fig 6 (right).
+# 60-s occlusion : 300-s recovery = 1:5 ratio, complete occlusion.
+# Expected: no FHR overshoot, no acidemia (recovery time is sufficient).
+name: uco_1to5_complete
+duration_min: 240
+occluder:
+  segments:
+    - start_min: 0
+      end_min: 240
+      pattern: { occlusion_s: 60, recovery_s: 300, pass_through_pct: 0 }
+parameters:
+  # Wang Fig 4 (right) uses G_c=0.27, G_va=-0.67 (vs default -0.17 in Table 2).
+  # G_va: -0.67

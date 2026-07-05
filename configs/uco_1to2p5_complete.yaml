@@ -1,0 +1,11 @@
+# 1:2.5 complete UCO — Fig 4 (left), Fig 6 (left).
+# 60-s occlusion : 150-s recovery = 1:2.5 ratio, complete occlusion.
+# Expected: pronounced FHR overshoot after ~2 h, MABP decline, acidemia.
+name: uco_1to2p5_complete
+duration_min: 240
+occluder:
+  segments:
+    - start_min: 0
+      end_min: 240
+      pattern: { occlusion_s: 60, recovery_s: 150, pass_through_pct: 0 }
+parameters: {}
